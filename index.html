@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>くれよん保存版 紹介動画</title>
-<meta name="claude:search" content="30秒の縦長アニメーション。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止。">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="33秒の縦長アニメーション。冒頭3秒のタイトルカードで『暮らしの便利帳』保存版の創刊を告知。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止、シークバーで好きな場面へ移動。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
 :root{--green:#6cbb3c;--dark:#0f6a35;--orange:#f07a1e;--yellow:#ffe14a;--cream:#fff8e6;--ink:#1d2a1c;--paper:#fff;--blue:#2b7bbd}
@@ -112,14 +112,56 @@ body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-wei
 .end-panel p{margin:0}.end-panel p+p{margin-top:17px}
 .end-panel .deadline{padding-top:32px;margin-top:32px;border-top:4px solid #e2edd9;color:#c45308;font-size:52px}
 .company{margin:82px 0 10px;font-size:53px}.phone{font-size:104px;line-height:1.2;letter-spacing:.02em;margin:0}
-#progress{position:absolute;bottom:0;left:0;width:100%;height:11px;background:#dcebd5;z-index:20}
-#progress span{display:block;width:100%;height:100%;background:var(--dark);transform-origin:left}
-#paused{position:absolute;z-index:21;top:43px;right:43px;background:#0f6a35d9;color:#fff;border-radius:50%;width:84px;height:84px;display:none;place-items:center;font-size:39px;padding-left:5px}
+#opening{text-align:center;color:var(--dark);font-weight:800;white-space:nowrap;line-height:1.3}
+#opening header{margin:85px 60px 0;font-size:64px}
+#opening h1{margin:9px 0 14px;font-size:112px;letter-spacing:-.07em}
+#opening .launch-line{font-size:80px;letter-spacing:-.035em}
+.launch-line span{color:var(--orange)}
+#opening .shadow{left:97px;top:1160px;width:890px;height:74px}
+#opening-mag,#opening-book{position:absolute;width:460px;filter:drop-shadow(0 12px 8px #21452124)}
+#opening-mag{left:111px;top:527px;aspect-ratio:210/297;transform:rotate(-7deg)}
+#opening-mag .magazine{inset:0}
+#opening-mag .wordmark{font-size:102px;margin-top:31px;letter-spacing:-6px}
+#opening-mag .edition{font-size:28px;margin-top:9px}
+#opening-mag .issue{font-size:31px}
+#opening-book{left:514px;top:627px;aspect-ratio:210/257;transform:rotate(6deg)}
+#opening-book .book-title{font-size:49px}
+#opening-book .book-big{font-size:91px}
+#opening-book .book-place{font-size:26px}
+#opening .stamp{left:802px;top:506px;transform:rotate(11deg);width:150px;height:150px;font-size:42px}
+#opening .plus{position:absolute;top:876px;left:451px;background:white;color:var(--orange);border-radius:50%;width:140px;line-height:140px;font-size:128px;box-shadow:0 6px 12px #21452124}
+#opening .pages{position:absolute;top:1197px;background:var(--dark);border:6px solid white;color:white;padding:0 32px;border-radius:60px;font-size:52px}
+#opening footer{position:absolute;top:1310px;left:60px;right:60px;font-size:52px;color:var(--ink)}
+#opening .extra{margin:20px auto 34px;width:144px;line-height:144px;border-radius:50%;background:var(--orange);color:white;font-size:42px}
+#opening strong{display:block;font-size:80px;color:var(--dark);font-weight:800}
+#opening .ribbon{display:inline-block;margin-top:34px;padding:14px 60px;background:white;border-radius:80px;font-size:56px;color:var(--dark)}
+.controls{position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:12px 14px 0 6px;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(transparent,#000b 45%,#000c);color:white;font:14px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.capture .controls{display:none}
+.controls button{display:grid;place-items:center;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+#seek{flex:1;min-width:0;margin:0;appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(to right,var(--green) var(--fill),#ffffff70 var(--fill)) center/100% 6px no-repeat;cursor:pointer;touch-action:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:white}
+#seek::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:white}
 </style>
 </head>
 <body>
 <main id="stage" aria-label="くれよん保存版 紹介動画">
   <div class="blob"></div><div class="blob"></div>
+  <section class="scene" id="opening">
+    <header>いざという時に役立つ
+      <h1><span class="marker">『暮らしの便利帳』</span></h1>
+      <div class="launch-line"><span>保存版</span>‼を創刊します‼</div>
+    </header>
+    <div class="shadow"></div>
+    <div id="opening-mag"></div><div id="opening-book"></div>
+    <div class="stamp">創刊号</div><div class="plus">＋</div>
+    <div class="pages" style="left:210px">108P</div>
+    <div class="pages" style="left:660px">16P</div>
+    <footer>いつものくれよん108ページに
+      <div class="extra">プラス</div>
+      <strong>保存版16ページ！</strong>
+      <div class="ribbon">情報量満載の特別号♪</div>
+    </footer>
+  </section>
   <section class="scene" id="intro">
     <header class="caption"><h1>いつもの<br><span class="marker">『くれよん』4月号</span></h1><p>一宮市・稲沢市</p></header>
     <div class="shadow" style="left:155px;top:1515px;width:770px;height:112px"></div>
@@ -207,9 +249,12 @@ body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-wei
       <p class="phone">0586-86-0904</p>
     </div>
   </section>
-  <div id="progress" aria-hidden="true"><span></span></div>
-  <div id="paused" aria-label="一時停止中">▶</div>
 </main>
+<div class="controls">
+  <button type="button" id="play" aria-label="一時停止"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icon"/></svg></button>
+  <input type="range" id="seek" min="0" max="33" step="0.01" value="0" aria-label="再生位置">
+  <span id="clock"></span>
+</div>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -240,13 +285,15 @@ const edgeTabs = genreColors.map((color, i) => `<i class="cover-tab" style="top:
 function magazineCover() {
   return `<div class="magazine"><div class="wordmark">くれよん</div><div class="edition">一宮・稲沢版</div><div class="cover-art">${coverArt}</div><div class="issue">2027年4月号</div></div>`;
 }
-function bookletCover() {
-  return `<div class="booklet" style="inset:0"><div class="book-title">地域生活ガイド</div><div class="book-big"><span>保存版</span></div>${bookletArt}<div class="book-place">一宮市・稲沢市</div>${edgeTabs}</div>`;
+function bookletCover(title = "地域生活ガイド") {
+  return `<div class="booklet" style="inset:0"><div class="book-title">${title}</div><div class="book-big"><span>保存版</span></div>${bookletArt}<div class="book-place">一宮市・稲沢市</div>${edgeTabs}</div>`;
 }
 const pageArt = '<div class="paper-heading"></div><div class="paper-photo"></div>' + '<div class="paper-line"></div>'.repeat(5);
 const leaf = `<div class="leaf">${pageArt}</div>`;
 const spread = leaf.repeat(2);
 const insertArt = `<div class="leaf"></div>${leaf}<div class="spine"></div><i class="staple" style="top:28%"></i><i class="staple" style="top:72%"></i><div class="insert-text">地域生活ガイド<b>保存版</b></div><div class="insert-lines"><i></i><i style="width:72%"></i><i style="width:86%"></i></div>${edgeTabs}`;
+byId('opening-mag').innerHTML = magazineCover();
+byId('opening-book').innerHTML = bookletCover('暮らしの便利帳');
 byId('intro-cover').innerHTML = magazineCover();
 byId('intro-cover').firstElementChild.style.inset = '0';
 byId('turn-spread').innerHTML = `${spread}<div class="turner" id="flip-cover"><div class="turnface">${magazineCover()}</div><div class="turnface reverse">${leaf}</div></div><div class="turner" id="flip-page"><div class="turnface">${leaf}</div><div class="turnface reverse">${leaf}</div></div><div class="counter" id="counter"></div>`;
@@ -268,7 +315,7 @@ byId('index-grid').innerHTML = Array.from({length:18}, (_, i) => `<div class="li
 const indexLabels = ['医療','介護','暮らし<br>住まい','終活<br>士業'];
 byId('index-sheet').insertAdjacentHTML('beforeend', indexLabels.map((genre, i) => `<div class="index-tab" style="top:${108 + 143 * i}px;background:${genreColors[i]}">${genre}</div>`).join(''));
 
-const sceneStarts = [0,3,7,10,13,16,23,26,28];
+const sceneStarts = [0,3,6,10,13,16,19,26,29,31];
 const scenes = [...document.querySelectorAll('.scene')];
 const captions = [...document.querySelectorAll('.caption')];
 const genreBars = [...document.querySelectorAll('.tab-bar')];
@@ -276,7 +323,9 @@ const indexTabs = [...document.querySelectorAll('.index-tab')];
 const listHeaders = [...document.querySelectorAll('.listing-head')];
 const slots = [...document.querySelectorAll('.ad-slot')];
 const priceRows = [...document.querySelectorAll('.price-row')];
-const progressBar = document.querySelector('#progress span');
+const seek = byId('seek'), play = byId('play'), clock = byId('clock');
+const duration = Number(seek.max);
+const formatTime = t => '0:' + String(Math.floor(t)).padStart(2,'0');
 const elements = Object.fromEntries(['intro-cover','turn-spread','flip-cover','flip-page','counter','insert','lift-magazine','size-comparison','compare','stamp','genre-cover','ad-spread','ad-tab','index-sheet','index-price','shelf-cover','shelf-open'].map(id => [id, byId(id)]));
 
 const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
@@ -292,16 +341,19 @@ function pose(el, options = {}) {
 }
 
 function render(seconds) {
-  const t = clamp(seconds,0,30);
-  const active = sceneStarts.findLastIndex(start => t >= start);
-  const local = t-sceneStarts[active];
-  scenes.forEach((scene,i) => { scene.style.display = i === active ? 'block' : 'none'; });
+  const t = clamp(seconds,0,duration);
+  seek.value = t;
+  seek.style.setProperty('--fill',100*t/duration+'%');
+  clock.textContent = formatTime(t)+' / '+formatTime(duration);
+  const index = sceneStarts.findLastIndex(start => t >= start);
+  scenes.forEach((scene,i) => { scene.style.display = i === index ? 'block' : 'none'; });
+  if (index === 0) return;
+  const active = index-1;
+  const local = t-sceneStarts[index];
   if (active < captions.length) {
     const p = easeOutCubic(progress(local,0,.3));
     pose(captions[active],{y:35*(1-p),opacity:p});
   }
-  progressBar.style.transform = `scaleX(${t/30})`;
-
   if (active === 0) {
     const p = pop(progress(local,0,1.05));
     pose(elements['intro-cover'],{y:mix(-920,0,p),scale:mix(.92,1,p),angle:mix(-12,0,p),opacity:progress(local,0,.21)});
@@ -386,34 +438,71 @@ function fitStage() {
   stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
 }
 let paused = false;
+let dragging = false;
 let time = 0;
 let anchor = performance.now();
 let frame = 0;
 function tick(now) {
-  time = ((now-anchor)/1000+30)%30;
+  time = Math.max(0,now-anchor)/1000 % duration;
   render(time);
   frame = requestAnimationFrame(tick);
 }
-function setPaused(value, showIcon) {
-  paused = value;
-  byId('paused').style.display = value && showIcon ? 'grid' : 'none';
+function syncPlayback() {
   cancelAnimationFrame(frame);
-  if (!value) {
+  play.setAttribute('aria-label', paused ? '再生' : '一時停止');
+  byId('icon').setAttribute('d', paused ? 'M6 3L21 12 6 21Z' : 'M5 4h5v16H5zM14 4h5v16h-5z');
+  if (!paused && !dragging) {
     anchor = performance.now()-time*1000;
     frame = requestAnimationFrame(tick);
   }
 }
-window.__seek = seconds => {
-  setPaused(true,false);
-  time = clamp(seconds,0,30);
+function jump(seconds) {
+  time = clamp(seconds,0,duration);
   render(time);
+  syncPlayback();
+}
+function toggle() {
+  paused = !paused;
+  syncPlayback();
+}
+window.__seek = seconds => {
+  document.body.classList.add('capture');
+  paused = true;
+  jump(seconds);
 };
 window.__ready = document.fonts.ready.then(() => undefined);
-stage.addEventListener('click', () => setPaused(!paused,true));
+stage.addEventListener('click',toggle);
+play.addEventListener('click',toggle);
+seek.addEventListener('pointerdown',event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  dragging = true;
+  seek.setPointerCapture(event.pointerId);
+  syncPlayback();
+});
+seek.addEventListener('input',() => jump(seek.valueAsNumber));
+function release(event) {
+  if (!dragging || event.isPrimary === false) return;
+  dragging = false;
+  syncPlayback();
+}
+seek.addEventListener('lostpointercapture',release);
+window.addEventListener('pointerup',release);
+window.addEventListener('pointercancel',release);
+window.addEventListener('blur',release);
+window.addEventListener('keydown',event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === ' ') {
+    event.preventDefault();
+    if (!event.repeat) toggle();
+  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    jump(time + (event.key === 'ArrowLeft' ? -3 : 3));
+  }
+});
 window.addEventListener('resize',fitStage);
 fitStage();
 render(0);
-frame = requestAnimationFrame(tick);
+syncPlayback();
 </script>
 </body>
 </html>
