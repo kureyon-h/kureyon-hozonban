@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#f6faf1}
 body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-weight:500;color:var(--ink)}
-#stage{position:absolute;top:50%;left:50%;width:1080px;height:1920px;overflow:hidden;isolation:isolate;transform-origin:center;background:#f6faf1;cursor:pointer;touch-action:manipulation;user-select:none}
+#stage{position:fixed;top:50%;left:50%;width:1080px;height:1920px;overflow:hidden;isolation:isolate;transform-origin:center;background:#f6faf1;cursor:pointer;touch-action:manipulation;user-select:none}
 .blob{position:absolute;border-radius:50%;background:#e7f3df;pointer-events:none}
 .blob:first-child{width:1140px;height:1140px;left:-375px;top:535px}
 .blob:nth-child(2){width:900px;height:900px;right:-485px;bottom:-300px;background:#edf6e8}
@@ -382,7 +382,7 @@ function render(seconds) {
 }
 
 function fitStage() {
-  const scale = Math.min(window.innerWidth/1080,window.innerHeight/1920);
+  const scale = Math.min(document.documentElement.clientWidth/1080,document.documentElement.clientHeight/1920);
   stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
 }
 let paused = false;
