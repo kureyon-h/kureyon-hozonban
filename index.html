@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>くれよん保存版 紹介動画</title>
+<meta name="claude:search" content="30秒の縦長アニメーション。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{--green:#6cbb3c;--dark:#0f6a35;--orange:#f07a1e;--yellow:#ffe14a;--cream:#fff8e6;--ink:#1d2a1c;--paper:#fff;--blue:#2b7bbd}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#f6faf1}
+body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-weight:500;color:var(--ink)}
+#stage{position:absolute;top:50%;left:50%;width:1080px;height:1920px;overflow:hidden;isolation:isolate;transform-origin:center;background:#f6faf1;cursor:pointer;touch-action:manipulation;user-select:none}
+.blob{position:absolute;border-radius:50%;background:#e7f3df;pointer-events:none}
+.blob:first-child{width:1140px;height:1140px;left:-375px;top:535px}
+.blob:nth-child(2){width:900px;height:900px;right:-485px;bottom:-300px;background:#edf6e8}
+.scene{position:absolute;inset:0;display:none}
+.caption{position:absolute;left:45px;right:45px;top:116px;text-align:center;z-index:10}
+.caption h1{font-size:86px;line-height:1.22;letter-spacing:-.045em;margin:0;color:var(--dark);font-weight:800}
+.caption p{font-size:44px;margin:25px 0 0;line-height:1.25}
+.marker{background:linear-gradient(transparent 73%,var(--yellow) 73%,var(--yellow) 94%,transparent 94%);box-decoration-break:clone;border-radius:10px;padding:0 10px}
+.absolute{position:absolute}
+.magazine,.booklet{border-radius:18px;position:absolute;overflow:hidden;font-weight:800}
+.magazine{background:var(--green);color:white;border:4px solid #58a72e;box-shadow:inset 0 -12px 0 #58a72e}
+.magazine .wordmark{font-size:150px;line-height:1;letter-spacing:-9px;text-align:center;margin-top:58px}
+.edition{font-size:39px;text-align:center;margin-top:14px;letter-spacing:.14em}
+.cover-art{position:absolute;overflow:hidden;left:9%;right:9%;top:31%;bottom:16%;border-radius:20px;background:#ecf4cc}
+.cover-art svg{width:100%;height:100%;display:block}
+.issue{position:absolute;bottom:6%;width:100%;text-align:center;font-size:47px;letter-spacing:.075em}
+.shadow{position:absolute;background:#22432120;border-radius:50%}
+.spread{position:absolute;display:flex;perspective:2000px;isolation:isolate}
+.spread::before{content:"";position:absolute;inset:12px -5px -13px;background:#bdd1b4;border:4px solid #9db895;border-radius:17px;z-index:-1}
+.leaf{width:50%;height:100%;position:relative;padding:26px;border:3px solid #dce7d8;background:#fff;border-radius:12px 3px 3px 12px;overflow:hidden;box-shadow:inset 0 -9px #eff4ec}
+.leaf:nth-child(2){border-radius:3px 12px 12px 3px}
+.leaf::after{content:"";position:absolute;inset:0 0 0 auto;width:22px;background:linear-gradient(90deg,transparent,#183c181f);pointer-events:none}
+.leaf:nth-child(2)::after{inset:0 auto 0 0;transform:scaleX(-1)}
+.paper-heading,.paper-photo,.paper-line{border-radius:8px;background:#e4efdc;height:14px;margin-bottom:13px}
+.paper-heading{width:70%;background:#b7d4a8;height:24px}
+.paper-photo{height:40%;background:#eaf2e5}
+.paper-line:nth-child(odd){width:82%}
+.turner{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d}
+.turnface{position:absolute;inset:0;backface-visibility:hidden}
+.turnface.reverse{transform:rotateY(180deg)}
+.turnface .leaf{width:100%}
+.turnface .magazine{inset:0}
+.turnface .wordmark{font-size:101px;letter-spacing:-7px;margin-top:40px}
+.turnface .edition,.turnface .issue{font-size:34px}
+.counter{position:absolute;z-index:6;right:4px;top:-33px;background:var(--dark);color:white;padding:10px 24px;border-radius:999px;font-size:43px;font-weight:800;font-variant-numeric:tabular-nums}
+.insert{position:absolute;display:flex;border-radius:14px;background:var(--cream);box-shadow:0 8px 0 #e7dcc1}
+#center-spread{aspect-ratio:420 / 297}
+#insert{left:24px;right:24px;top:calc(100% * (297 - 257) / (2 * 297));height:calc(100% * 257 / 297)}
+.margin-lines{position:absolute;left:38px;right:38px;height:20px;background:linear-gradient(#e3e7e2,#e3e7e2) left top / 94% 5px no-repeat,linear-gradient(#e3e7e2,#e3e7e2) left bottom / 72% 5px no-repeat}
+.margin-lines:first-child{top:10px}.margin-lines:last-child{bottom:10px}
+.insert .leaf,.ad-book .leaf{background:var(--cream);border-color:#eaddbb;box-shadow:inset 0 -8px #f0e6cd}
+.spine{position:absolute;left:50%;height:100%;width:3px;background:#8975413b;z-index:3}
+.staple{position:absolute;left:50%;width:29px;height:11px;transform:translateX(-50%);border:3px solid #83857c;border-bottom:0;border-radius:6px 6px 0 0;z-index:4}
+.insert-text{position:absolute;left:6%;top:15%;font-weight:800;color:var(--dark);font-size:44px;line-height:1.22}
+.insert-text b{font-size:69px;display:block;margin-top:13px}
+.insert-lines{position:absolute;left:6%;width:37%;top:57%;display:grid;gap:16px}
+.insert-lines i{border-radius:8px;height:14px;background:#d7e3c4}
+.booklet{background:var(--cream);border:4px solid #e5d8b5;box-shadow:inset 0 -12px #f0e6cd;color:var(--dark);text-align:center}
+.book-title{position:absolute;left:6%;right:6%;top:14%;font-size:58px;letter-spacing:.015em}
+.book-big{position:absolute;left:6%;right:6%;top:26%;font-size:128px;line-height:1.1;letter-spacing:.035em}
+.book-big span{background:linear-gradient(transparent 78%,#ffe14a 78%,#ffe14a 95%,transparent 95%)}
+.book-art{position:absolute;left:12%;right:12%;bottom:15%;height:32%;width:76%}
+.book-place{position:absolute;bottom:6%;width:100%;font-size:36px;letter-spacing:.12em}
+.cover-tab,.edge-tab{position:absolute;right:0;width:20px;height:48px;border-radius:10px 0 0 10px}
+#size-comparison{position:absolute;left:230px;top:657px;width:620px;aspect-ratio:210 / 297;transform-origin:50% calc(100% * 257 / (2 * 297))}
+#compare{position:absolute;inset:0}
+.compare{position:absolute;inset:0;width:100%;height:100%}
+#lift-cover{position:absolute;left:0;top:0;width:100%;aspect-ratio:210 / 257}
+.size-label{position:absolute;font-weight:800;font-size:38px;line-height:1.2;white-space:nowrap}
+.stamp{position:absolute;display:grid;place-items:center;width:182px;height:182px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:52px;border:5px solid #fff7db;box-shadow:0 0 0 4px var(--orange);z-index:4}
+.tab-bar{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#fff;font-size:48px;font-weight:800;border-radius:0 22px 22px 0;box-shadow:0 7px #25452121;transform-origin:left center}
+.ad-book .leaf{padding:15px}
+.ad-slot{position:absolute;overflow:hidden;border:3px solid #a8cadf;border-radius:13px;background:#dfedf6;padding:14px;transform-origin:center}
+.ad-slot b{display:block;padding:5px 7px;color:#fff;background:var(--blue);font-size:36px;line-height:1.15;border-radius:6px;white-space:nowrap}
+.ad-slot .fake-img{width:100%;height:40%;margin:10px 0 8px;border-radius:6px;background:linear-gradient(145deg,#b2d4e8 58%,#c2e0ee 58%)}
+.ad-slot .fake-line{height:7px;width:93%;background:#a8cadf;border-radius:6px;margin:6px 0}
+.ad-slot .fake-line:last-child{width:68%}
+.ad-slot small{display:block;color:#285577;font-size:34px;font-weight:800;line-height:1.1;white-space:nowrap}
+.ad-slot.quarter .fake-img{height:22%;margin:7px 0}
+.ad-slot.quarter small{white-space:normal;word-break:break-all}
+.price-list{position:absolute;left:67px;right:67px;top:1186px;display:grid;gap:15px}
+.price-row{display:grid;grid-template-columns:255px 1fr;align-items:center;min-height:162px;padding:16px 32px;background:white;border:3px solid #d8e6d1;border-radius:24px;box-shadow:0 6px #dfead8}
+.price-kind{font-weight:800;font-size:51px;color:var(--dark);white-space:nowrap}
+.amount{display:flex;flex-direction:column;align-items:flex-end;line-height:1.09;white-space:nowrap}
+.normal{font-size:36px;color:#647064;text-decoration:line-through;text-decoration-thickness:3px}
+.intro-price{font-size:68px;font-weight:800;color:#c45308;letter-spacing:-.025em}
+.intro-price span{font-size:37px;letter-spacing:0;margin-right:12px}
+.index-sheet{position:absolute;left:73px;top:525px;width:822px;height:1006px;padding:26px 25px 30px;background:var(--cream);border:4px solid #e3d8ba;border-radius:18px;box-shadow:0 12px #d9e5cd;transform-origin:52% 47%}
+.index-title{font-size:45px;font-weight:800;color:var(--dark);line-height:1.12;margin:0 0 20px}
+.index-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,1fr);height:calc(100% - 68px);gap:10px}
+.listing{overflow:hidden;background:white;border:2px solid #dfe4d9;border-radius:8px;font-weight:800;font-size:34px;letter-spacing:-.055em;white-space:nowrap}
+.listing-head{height:23px;background:var(--blue)}
+.listing-lines{padding:9px 12px 4px;display:grid;gap:6px}
+.listing-lines i{height:7px;background:#d6dcd4;border-radius:5px;width:90%}
+.listing-lines i:nth-child(2){width:71%}
+.listing-no{padding:0 5px;text-align:center;line-height:1.08;transform:scaleX(.91)}
+.index-tab{position:absolute;left:100%;width:126px;height:116px;border-radius:0 14px 14px 0;color:white;font-size:34px;line-height:1.06;font-weight:800;display:grid;place-items:center;text-align:center;transform-origin:left center}
+.index-price{position:absolute;top:1610px;left:73px;right:73px;padding:20px 28px;background:#fff;border:3px solid #d8e6d1;border-radius:24px;text-align:center;color:var(--dark);font-size:43px;font-weight:800;line-height:1.12;white-space:nowrap}
+.index-price b{color:#c45308;font-size:68px}.index-price small{font-size:35px}.ip-row{display:flex;justify-content:space-around;margin-top:6px}.ip-row span{flex:1}.ip-row span+span{border-left:3px solid #d8e6d1}
+.shelf-art{position:absolute;inset:0;width:100%;height:100%}
+.end{color:#fff;background:var(--green);text-align:center;font-weight:800}
+.end-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.end-content{position:absolute;inset:0;padding:210px 57px 0}
+.end-title{font-size:129px;line-height:1.1;margin:0;letter-spacing:-.06em;white-space:nowrap;text-shadow:0 4px #23531c36}
+.end-title span{display:inline-block;background:linear-gradient(transparent 89%,var(--yellow) 89%,var(--yellow) 97%,transparent 97%);padding:0 8px}
+.end-sub{font-size:66px;margin:32px 0 82px;line-height:1.25}
+.end-panel{border-radius:32px;background:#fff;color:var(--dark);padding:52px 25px 52px;box-shadow:0 12px #367b2b45;font-size:55px;line-height:1.45}
+.end-panel p{margin:0}.end-panel p+p{margin-top:17px}
+.end-panel .deadline{padding-top:32px;margin-top:32px;border-top:4px solid #e2edd9;color:#c45308;font-size:52px}
+.company{margin:82px 0 10px;font-size:53px}.phone{font-size:104px;line-height:1.2;letter-spacing:.02em;margin:0}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:11px;background:#dcebd5;z-index:20}
+#progress span{display:block;width:100%;height:100%;background:var(--dark);transform-origin:left}
+#paused{position:absolute;z-index:21;top:43px;right:43px;background:#0f6a35d9;color:#fff;border-radius:50%;width:84px;height:84px;display:none;place-items:center;font-size:39px;padding-left:5px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="くれよん保存版 紹介動画">
+  <div class="blob"></div><div class="blob"></div>
+  <section class="scene" id="intro">
+    <header class="caption"><h1>いつもの<br><span class="marker">『くれよん』4月号</span></h1><p>一宮市・稲沢市</p></header>
+    <div class="shadow" style="left:155px;top:1515px;width:770px;height:112px"></div>
+    <div id="intro-cover" style="position:absolute;left:204px;top:580px;width:672px;height:950.4px"></div>
+  </section>
+  <section class="scene" id="turn">
+    <header class="caption"><h1>108ページの、<br><span class="marker">ちょうど真ん中に…</span></h1></header>
+    <div id="turn-spread" class="spread" style="left:60px;top:755px;width:960px;height:678.857px"></div>
+  </section>
+  <section class="scene" id="reveal">
+    <header class="caption"><h1>ひと回り小さい<br><span class="marker">16ページが綴じ込み</span></h1><p>くれよんの真ん中に中綴じ</p></header>
+    <div id="center-spread" class="spread" style="left:60px;top:755px;width:960px"></div>
+  </section>
+  <section class="scene" id="launch">
+    <header class="caption"><h1>地域生活ガイド<br><span class="marker">保存版 創刊！</span></h1><p>年1回発行・AB版</p></header>
+    <div id="lift-magazine" class="spread" style="left:60px;top:755px;width:960px;height:678.857px"></div>
+    <div id="size-comparison">
+      <div id="compare">
+        <svg class="compare" viewBox="0 0 620 876.857142857" aria-hidden="true">
+          <rect x="3" y="3" width="614" height="870.857142857" rx="18" fill="none" stroke="#8a968a" stroke-width="6" stroke-dasharray="18 12"/>
+        </svg>
+        <div class="size-label" style="left:0;right:0;top:calc(100% * 257 / 297 + 9px);text-align:center;color:var(--dark)">AB版 210×257mm</div>
+        <div class="size-label" style="left:0;right:0;bottom:10px;text-align:center;color:#616d61">A4 210×297mm</div>
+        <svg width="696" height="168" viewBox="0 0 696 168" class="absolute" style="left:-19px;top:calc(100% * 257 / 297)" aria-hidden="true">
+          <path d="M19 120v39m0-19h620m0-20v39M665 2h28m-14 0v114m-14 0h28M671 12l8-10 8 10m-16 94 8 10 8-10" fill="none" stroke="#0f6a35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="size-label" style="left:0;right:0;top:calc(100% + 56px);text-align:center;color:var(--dark)">横幅は同じ・縦が短い</div>
+      </div>
+      <div id="lift-cover"></div>
+    </div>
+    <div id="stamp" class="stamp" style="left:681px;top:969px">創刊号</div>
+  </section>
+  <section class="scene" id="genres">
+    <header class="caption"><h1>暮らしに役立つ<br><span class="marker">4つのジャンル</span></h1></header>
+    <div class="shadow" style="left:84px;top:1450px;width:718px;height:70px"></div>
+    <div id="genre-cover" style="position:absolute;left:99px;top:735px;width:588px;height:719.6px;z-index:2"></div>
+    <div id="genre-bars"></div>
+  </section>
+  <section class="scene" id="ads">
+    <header class="caption"><h1><span class="marker">1ページ・1/2ページ</span><br><span class="marker">・1/4ページ</span></h1><p>ジャンルごとに特集を掲載</p></header>
+    <div id="ad-spread" class="spread ad-book" style="left:67px;top:536px;width:946px;height:578.867px"></div>
+    <div id="ad-tab" style="position:absolute;right:67px;top:508px;padding:6px 32px;background:var(--blue);color:white;border-radius:15px 15px 0 0;font-size:37px;font-weight:800;z-index:1">医療</div>
+    <div id="price-list" class="price-list"></div>
+  </section>
+  <section class="scene" id="index">
+    <header class="caption"><h1>探しやすい<br><span class="marker">インデックスページ</span></h1><p>電話番号・住所をジャンル別に一覧</p></header>
+    <div id="index-sheet" class="index-sheet">
+      <p class="index-title">地域の便利帳</p><div class="index-grid" id="index-grid"></div>
+    </div>
+    <div id="index-price" class="index-price">インデックス掲載<small>（税別）</small><div class="ip-row"><span>1枠<br><b>10,000円</b></span><span>2枠<br><b>20,000円</b></span></div></div>
+  </section>
+  <section class="scene" id="shelf">
+    <header class="caption"><h1>検索される広告<br>ではなく、<br><span class="marker">保存される広告</span></h1></header>
+    <svg class="shelf-art" viewBox="0 0 1080 1920" aria-hidden="true">
+      <ellipse cx="540" cy="1555" rx="460" ry="72" fill="#dfead6"/>
+      <rect x="77" y="1386" width="926" height="78" rx="20" fill="#bd8650"/>
+      <rect x="77" y="1386" width="926" height="26" rx="13" fill="#dca973"/>
+      <path d="M148 1464h45v76h-45zm739 0h45v76h-45z" fill="#a46b3b"/>
+      <path d="M132 1369V997q0-12 12-12h37q12 0 12 12v372m11 0v-317q0-12 12-12h43q12 0 12 12v317" fill="#a2b982" stroke="#79985d" stroke-width="5"/>
+      <path d="M271 1369l52-306q2-12 14-10l28 5q12 2 10 14l-50 297" fill="#eec273" stroke="#cc9854" stroke-width="5"/>
+      <path d="M140 1030h45m-45 22h45m27 32h51m-51 24h51" stroke="#deebce" stroke-width="7"/>
+      <path d="M686 1357l27-117q6-22 29-22h159q24 0 30 23l26 115q4 24-22 24H709q-28 0-23-23z" fill="#21674d"/>
+      <rect x="759" y="1257" width="123" height="35" rx="9" fill="#cce8b9"/>
+      <path d="M747 1312h16m19 0h16m19 0h16m19 0h16m19 0h16m-156 26h16m19 0h16m19 0h16m19 0h16m19 0h16" stroke="#a7c99d" stroke-width="10" stroke-linecap="round"/>
+      <path d="M706 1238q-24-4-18-29l5-17q6-25 32-32 96-25 193 0 24 6 31 30l6 18q7 24-17 29l-35 5q-19 1-22-18l-4-20q-54-14-108 0l-4 20q-4 19-23 18z" fill="#0f503b"/>
+    </svg>
+    <div id="shelf-cover" style="position:absolute;left:337px;top:906px;width:620px;height:758.762px;transform-origin:left top"></div>
+    <div id="shelf-open" class="insert" style="position:absolute;left:170px;top:875px;width:740px;height:452.81px"></div>
+  </section>
+  <section class="scene end" id="end">
+    <svg class="end-art" viewBox="0 0 1080 1920" aria-hidden="true">
+      <circle cx="980" cy="46" r="355" fill="#83c951"/><circle cx="36" cy="1837" r="360" fill="#5cac33"/>
+      <path d="M835 1528v-139l76-62 77 62v139zm-45-139 121-101 121 101m-123 139v-70h39v70" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M130 1345v49m-25-24h50m811 313v55m-27-27h54" stroke="#ffe14a" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <div class="end-content">
+      <h1 class="end-title">くれよん <span>保存版</span></h1>
+      <p class="end-sub">地域生活ガイド 創刊号</p>
+      <div class="end-panel">
+        <p>2027年4月号<br>（3月19日〜配布）</p>
+        <p>一宮市・稲沢市 208,900部</p>
+        <p class="deadline">掲載申込締切<br>2027年2月16日</p>
+      </div>
+      <p class="company">株式会社ケィ・クリエイト</p>
+      <p class="phone">0586-86-0904</p>
+    </div>
+  </section>
+  <div id="progress" aria-hidden="true"><span></span></div>
+  <div id="paused" aria-label="一時停止中">▶</div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const stage = byId('stage');
+const genreNames = ['医療', '介護', '暮らし・住まい', '終活・士業'];
+const genreColors = ['#2b7bbd', '#f08a24', '#5daa3a', '#8b5fb8'];
+const coverArt = `<svg viewBox="0 0 520 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="403" cy="114" r="54" fill="#ffe14a"/>
+  <path d="M0 310Q145 153 321 312T550 266v214H0z" fill="#b7d88b"/>
+  <path d="M0 383q151-92 335 2t204-21v116H0z" fill="#8bc466"/>
+  <path d="M70 372V261l98-75 96 75v111z" fill="#fff8e6"/>
+  <path d="m52 264 116-89 114 89" fill="none" stroke="#f07a1e" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M114 279h40v44h-40zm76 22h34v71h-34z" fill="#8fc99f"/>
+  <path d="M339 345v64m80-32v57" stroke="#458f49" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="339" cy="331" r="39" fill="#5daa3a"/><circle cx="419" cy="364" r="31" fill="#6cbb3c"/>
+  <path d="M0 444q144-33 260-12 153 30 260 0v48H0z" fill="#79b857"/>
+</svg>`;
+const bookletArt = `<svg class="book-art" viewBox="0 0 450 200" aria-hidden="true">
+  <path d="M10 181q133-13 219 0t211-1" fill="none" stroke="#bdd7a1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M155 175v-62l65-50 65 50v62z" fill="#d7e9b4" stroke="#0f6a35" stroke-width="6"/>
+  <path d="m143 115 77-62 77 62" fill="none" stroke="#f07a1e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M181 125h26v25h-26zm51 10h26v40h-26z" fill="#6cbb3c"/>
+  <path d="M57 113v65m293-57v57m53-36v36" stroke="#0f6a35" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="57" cy="106" r="28" fill="#6cbb3c"/><circle cx="350" cy="113" r="30" fill="#8bc85a"/><circle cx="403" cy="133" r="22" fill="#6cbb3c"/>
+  <circle cx="326" cy="43" r="22" fill="#ffe14a"/>
+</svg>`;
+const edgeTabs = genreColors.map((color, i) => `<i class="cover-tab" style="top:${47 + i * 9}%;background:${color}"></i>`).join('');
+function magazineCover() {
+  return `<div class="magazine"><div class="wordmark">くれよん</div><div class="edition">一宮・稲沢版</div><div class="cover-art">${coverArt}</div><div class="issue">2027年4月号</div></div>`;
+}
+function bookletCover() {
+  return `<div class="booklet" style="inset:0"><div class="book-title">地域生活ガイド</div><div class="book-big"><span>保存版</span></div>${bookletArt}<div class="book-place">一宮市・稲沢市</div>${edgeTabs}</div>`;
+}
+const pageArt = '<div class="paper-heading"></div><div class="paper-photo"></div>' + '<div class="paper-line"></div>'.repeat(5);
+const leaf = `<div class="leaf">${pageArt}</div>`;
+const spread = leaf.repeat(2);
+const insertArt = `<div class="leaf"></div>${leaf}<div class="spine"></div><i class="staple" style="top:28%"></i><i class="staple" style="top:72%"></i><div class="insert-text">地域生活ガイド<b>保存版</b></div><div class="insert-lines"><i></i><i style="width:72%"></i><i style="width:86%"></i></div>${edgeTabs}`;
+byId('intro-cover').innerHTML = magazineCover();
+byId('intro-cover').firstElementChild.style.inset = '0';
+byId('turn-spread').innerHTML = `${spread}<div class="turner" id="flip-cover"><div class="turnface">${magazineCover()}</div><div class="turnface reverse">${leaf}</div></div><div class="turner" id="flip-page"><div class="turnface">${leaf}</div><div class="turnface reverse">${leaf}</div></div><div class="counter" id="counter"></div>`;
+const centerLeaf = '<div class="leaf"><i class="margin-lines"></i><i class="margin-lines"></i></div>';
+byId('center-spread').innerHTML = `${centerLeaf.repeat(2)}<div class="insert" id="insert">${insertArt}</div>`;
+byId('lift-magazine').innerHTML = spread;
+byId('shelf-open').innerHTML = insertArt;
+['lift-cover','genre-cover','shelf-cover'].forEach(id => { byId(id).innerHTML = bookletCover(); });
+byId('genre-bars').innerHTML = genreNames.map((genre, i) => `<div class="tab-bar" style="left:681px;top:${797 + i * 142}px;width:354px;height:112px;background:${genreColors[i]}">${genre}</div>`).join('');
+
+function adSlot(size, position, extra = '') {
+  return `<div class="ad-slot ${extra}" style="${position}"><b>${size}</b><div class="fake-img"></div><small>広告イメージ</small><div class="fake-line"></div><div class="fake-line"></div></div>`;
+}
+const quarter = 'top:51%;bottom:13px;width:calc(50% - 19px)';
+byId('ad-spread').innerHTML = `<div class="leaf">${adSlot('1ページ','inset:12px')}</div><div class="leaf">${adSlot('1/2ページ','inset:12px 12px 51%')}${adSlot('1/4ページ',quarter + ';left:12px','quarter')}${adSlot('1/4ページ',quarter + ';right:12px','quarter')}</div>`;
+const rates = [['1ページ','300,000','250,000'],['1/2ページ','200,000','150,000'],['1/4ページ','150,000','100,000']];
+byId('price-list').innerHTML = rates.map(([size, normal, intro]) => `<div class="price-row"><b class="price-kind">${size}</b><div class="amount"><span class="normal">通常 ${normal}円</span><span class="intro-price"><span>創刊号限定</span>${intro}円</span></div></div>`).join('');
+byId('index-grid').innerHTML = Array.from({length:18}, (_, i) => `<div class="listing"><div class="listing-head"></div><div class="listing-lines"><i></i><i></i></div><div class="listing-no">0586-00-${String(i+1).padStart(4,'0')}</div></div>`).join('');
+const indexLabels = ['医療','介護','暮らし<br>住まい','終活<br>士業'];
+byId('index-sheet').insertAdjacentHTML('beforeend', indexLabels.map((genre, i) => `<div class="index-tab" style="top:${108 + 143 * i}px;background:${genreColors[i]}">${genre}</div>`).join(''));
+
+const sceneStarts = [0,3,7,10,13,16,23,26,28];
+const scenes = [...document.querySelectorAll('.scene')];
+const captions = [...document.querySelectorAll('.caption')];
+const genreBars = [...document.querySelectorAll('.tab-bar')];
+const indexTabs = [...document.querySelectorAll('.index-tab')];
+const listHeaders = [...document.querySelectorAll('.listing-head')];
+const slots = [...document.querySelectorAll('.ad-slot')];
+const priceRows = [...document.querySelectorAll('.price-row')];
+const progressBar = document.querySelector('#progress span');
+const elements = Object.fromEntries(['intro-cover','turn-spread','flip-cover','flip-page','counter','insert','lift-magazine','size-comparison','compare','stamp','genre-cover','ad-spread','ad-tab','index-sheet','index-price','shelf-cover','shelf-open'].map(id => [id, byId(id)]));
+
+const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
+const progress = (t, start, end) => clamp((t-start)/(end-start));
+const mix = (a,b,p) => a + (b-a)*p;
+const easeOutCubic = p => 1-(1-p)**3;
+const easeInOutCubic = p => p < .5 ? 4*p**3 : 1-(-2*p+2)**3/2;
+const pop = p => 1+2.1*(p-1)**3+1.1*(p-1)**2;
+function pose(el, options = {}) {
+  const {x=0,y=0,scale=1,angle=0,opacity=1} = options;
+  el.style.transform = `translate(${x}px,${y}px) rotate(${angle}deg) scale(${scale})`;
+  el.style.opacity = opacity;
+}
+
+function render(seconds) {
+  const t = clamp(seconds,0,30);
+  const active = sceneStarts.findLastIndex(start => t >= start);
+  const local = t-sceneStarts[active];
+  scenes.forEach((scene,i) => { scene.style.display = i === active ? 'block' : 'none'; });
+  if (active < captions.length) {
+    const p = easeOutCubic(progress(local,0,.3));
+    pose(captions[active],{y:35*(1-p),opacity:p});
+  }
+  progressBar.style.transform = `scaleX(${t/30})`;
+
+  if (active === 0) {
+    const p = pop(progress(local,0,1.05));
+    pose(elements['intro-cover'],{y:mix(-920,0,p),scale:mix(.92,1,p),angle:mix(-12,0,p),opacity:progress(local,0,.21)});
+  }
+
+  if (active === 1) {
+    const cover = easeInOutCubic(progress(local,.04,1.12));
+    pose(elements['turn-spread'],{x:mix(-240,0,cover),y:mix(-65,0,cover)});
+    elements['flip-cover'].style.transform = `rotateY(${-179*cover}deg)`;
+    elements['flip-cover'].style.zIndex = local < 1.12 ? 3 : 0;
+    const paging = progress(local,1.12,3.91);
+    const turns = 6*paging**1.52;
+    const pageAngle = easeInOutCubic(turns%1);
+    elements['flip-page'].style.transform = `rotateY(${-180*pageAngle}deg)`;
+    elements['flip-page'].style.visibility = paging > 0 && paging < 1 ? 'visible' : 'hidden';
+    elements['flip-page'].style.zIndex = 2;
+    elements.counter.textContent = `${1+Math.floor(53*paging**1.28)} / 108`;
+  }
+
+  if (active === 2) {
+    const pulse = Math.sin(Math.PI*progress(local,.22,1.87));
+    elements.insert.style.boxShadow = `0 8px 0 #e7dcc1, 0 0 0 ${3+11*pulse}px rgba(255,225,74,${.25+.65*pulse}), 0 0 34px rgba(255,225,74,${.48*pulse})`;
+  }
+
+  if (active === 3) {
+    const p = easeInOutCubic(progress(local,0,.96));
+    pose(elements['lift-magazine'],{y:195*p,opacity:1-p});
+    pose(elements['size-comparison'],{y:mix(45,0,p),scale:mix(.78,1,p),angle:mix(-4,0,p)});
+    pose(elements.compare,{opacity:easeOutCubic(progress(local,.52,1.23))});
+    const stamp = progress(local,1.53,2.04);
+    pose(elements.stamp,{angle:-13,scale:mix(1.6,1,pop(stamp)),opacity:progress(local,1.53,1.65)});
+  }
+
+  if (active === 4) {
+    const p = easeOutCubic(progress(local,0,.44));
+    pose(elements['genre-cover'],{x:110*(1-p),angle:-2*(1-p)});
+    genreBars.forEach((bar,i) => {
+      const slide = easeOutCubic(progress(local,.23+i*.5,.63+i*.5));
+      bar.style.clipPath = `inset(0 ${100*(1-slide)}% 0 0)`;
+      pose(bar,{x:mix(-38,0,slide),opacity:slide});
+    });
+  }
+
+  if (active === 5) {
+    const open = easeOutCubic(progress(local,0,.47));
+    pose(elements['ad-spread'],{y:24*(1-open),opacity:open});
+    elements['ad-spread'].firstElementChild.style.transformOrigin = 'right center';
+    elements['ad-spread'].firstElementChild.style.transform = `perspective(1400px) rotateY(${mix(93,0,open)}deg)`;
+    pose(elements['ad-tab'],{y:14*(1-open),opacity:open});
+    const times = [.5,2.5,4.5];
+    slots.forEach((slot,i) => {
+      const amount = progress(local,times[Math.min(i,2)],times[Math.min(i,2)]+.31);
+      pose(slot,{scale:mix(.84,1,pop(amount)),opacity:clamp(amount*2.7)});
+    });
+    priceRows.forEach((row,i) => {
+      const amount = easeOutCubic(progress(local,times[i]+.08,times[i]+.38));
+      pose(row,{y:28*(1-amount),opacity:amount});
+    });
+  }
+
+  if (active === 6) {
+    const zoom = easeInOutCubic(progress(local,0,.58));
+    pose(elements['index-sheet'],{x:mix(103,0,zoom),y:mix(30,0,zoom),scale:mix(.68,1,zoom),opacity:progress(local,0,.13)});
+    const current = Math.min(3,Math.floor(local/.74));
+    indexTabs.forEach((tab,i) => pose(tab,{opacity:i === current ? 1 : .64,scale:i === current ? 1 : .92}));
+    listHeaders.forEach(header => { header.style.background = genreColors[current]; });
+    const price = easeOutCubic(progress(local,.31,.63));
+    pose(elements['index-price'],{y:24*(1-price),opacity:price});
+  }
+
+  if (active === 7) {
+    const close = easeInOutCubic(progress(local,0,.46));
+    elements['shelf-open'].style.transform = `perspective(1300px) rotateY(${76*close}deg) scale(${1-.2*close})`;
+    elements['shelf-open'].style.opacity = 1-close;
+    const set = easeOutCubic(progress(local,.17,.94));
+    pose(elements['shelf-cover'],{x:mix(61,0,set),y:mix(-165,0,set),scale:mix(.72,.63,set),angle:mix(6,0,set),opacity:progress(local,.14,.43)});
+  }
+}
+
+function fitStage() {
+  const scale = Math.min(window.innerWidth/1080,window.innerHeight/1920);
+  stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
+}
+let paused = false;
+let time = 0;
+let anchor = performance.now();
+let frame = 0;
+function tick(now) {
+  time = ((now-anchor)/1000+30)%30;
+  render(time);
+  frame = requestAnimationFrame(tick);
+}
+function setPaused(value, showIcon) {
+  paused = value;
+  byId('paused').style.display = value && showIcon ? 'grid' : 'none';
+  cancelAnimationFrame(frame);
+  if (!value) {
+    anchor = performance.now()-time*1000;
+    frame = requestAnimationFrame(tick);
+  }
+}
+window.__seek = seconds => {
+  setPaused(true,false);
+  time = clamp(seconds,0,30);
+  render(time);
+};
+window.__ready = document.fonts.ready.then(() => undefined);
+stage.addEventListener('click', () => setPaused(!paused,true));
+window.addEventListener('resize',fitStage);
+fitStage();
+render(0);
+frame = requestAnimationFrame(tick);
+</script>
+</body>
+</html>
