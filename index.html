@@ -39,7 +39,7 @@ body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-wei
 .paper-heading{width:70%;background:#b7d4a8;height:24px}
 .paper-photo{height:40%;background:#eaf2e5}
 .paper-line:nth-child(odd){width:82%}
-.turner{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d}
+.turner{position:absolute;top:0;left:0;width:50%;height:100%;transform-origin:right center;transform-style:preserve-3d}
 .turnface{position:absolute;inset:0;backface-visibility:hidden}
 .turnface.reverse{transform:rotateY(180deg)}
 .turnface .leaf{width:100%}
@@ -361,13 +361,13 @@ function render(seconds) {
 
   if (active === 1) {
     const cover = easeInOutCubic(progress(local,.04,1.12));
-    pose(elements['turn-spread'],{x:mix(-240,0,cover),y:mix(-65,0,cover)});
-    elements['flip-cover'].style.transform = `rotateY(${-179*cover}deg)`;
+    pose(elements['turn-spread'],{x:mix(240,0,cover),y:mix(-65,0,cover)});
+    elements['flip-cover'].style.transform = `rotateY(${179*cover}deg)`;
     elements['flip-cover'].style.zIndex = local < 1.12 ? 3 : 0;
     const paging = progress(local,1.12,3.91);
     const turns = 6*paging**1.52;
     const pageAngle = easeInOutCubic(turns%1);
-    elements['flip-page'].style.transform = `rotateY(${-180*pageAngle}deg)`;
+    elements['flip-page'].style.transform = `rotateY(${180*pageAngle}deg)`;
     elements['flip-page'].style.visibility = paging > 0 && paging < 1 ? 'visible' : 'hidden';
     elements['flip-page'].style.zIndex = 2;
     elements.counter.textContent = `${1+Math.floor(53*paging**1.28)} / 108`;
@@ -400,8 +400,8 @@ function render(seconds) {
   if (active === 5) {
     const open = easeOutCubic(progress(local,0,.47));
     pose(elements['ad-spread'],{y:24*(1-open),opacity:open});
-    elements['ad-spread'].firstElementChild.style.transformOrigin = 'right center';
-    elements['ad-spread'].firstElementChild.style.transform = `perspective(1400px) rotateY(${mix(93,0,open)}deg)`;
+    elements['ad-spread'].lastElementChild.style.transformOrigin = 'left center';
+    elements['ad-spread'].lastElementChild.style.transform = `perspective(1400px) rotateY(${mix(-93,0,open)}deg)`;
     pose(elements['ad-tab'],{y:14*(1-open),opacity:open});
     const times = [.5,2.5,4.5];
     slots.forEach((slot,i) => {
