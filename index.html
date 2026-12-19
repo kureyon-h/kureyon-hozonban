@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>くれよん保存版 紹介動画</title>
-<meta name="claude:search" content="33秒の縦長アニメーション。冒頭3秒のタイトルカードで『暮らしの便利帳』保存版の創刊を告知。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止、シークバーで好きな場面へ移動。">
+<meta name="claude:search" content="37秒の縦長アニメーション。冒頭3秒のタイトルカードで『暮らしの便利帳』保存版の創刊を告知。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、便利帳の1枠と2枠の比較（営業時間・駐車場・写真2点・QRコード）、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止、シークバーで好きな場面へ移動。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -89,9 +89,9 @@ body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-wei
 .normal{font-size:36px;color:#647064;text-decoration:line-through;text-decoration-thickness:3px}
 .intro-price{font-size:68px;font-weight:800;color:#c45308;letter-spacing:-.025em}
 .intro-price span{font-size:37px;letter-spacing:0;margin-right:12px}
-.index-sheet{position:absolute;left:73px;top:525px;width:822px;height:1006px;padding:26px 25px 30px;background:var(--cream);border:4px solid #e3d8ba;border-radius:18px;box-shadow:0 12px #d9e5cd;transform-origin:52% 47%}
+.index-sheet{position:absolute;left:73px;top:525px;width:822px;height:1216px;padding:26px 25px 30px;background:var(--cream);border:4px solid #e3d8ba;border-radius:18px;box-shadow:0 12px #d9e5cd;transform-origin:52% 47%}
 .index-title{font-size:45px;font-weight:800;color:var(--dark);line-height:1.12;margin:0 0 20px}
-.index-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,1fr);height:calc(100% - 68px);gap:10px}
+.index-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);height:calc(100% - 68px);gap:10px}
 .listing{overflow:hidden;background:white;border:2px solid #dfe4d9;border-radius:8px;font-weight:800;font-size:34px;letter-spacing:-.055em;white-space:nowrap}
 .listing-head{height:23px;background:var(--blue)}
 .listing-lines{padding:9px 12px 4px;display:grid;gap:6px}
@@ -99,8 +99,44 @@ body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-wei
 .listing-lines i:nth-child(2){width:71%}
 .listing-no{padding:0 5px;text-align:center;line-height:1.08;transform:scaleX(.91)}
 .index-tab{position:absolute;left:100%;width:126px;height:116px;border-radius:0 14px 14px 0;color:white;font-size:34px;line-height:1.06;font-weight:800;display:grid;place-items:center;text-align:center;transform-origin:left center}
-.index-price{position:absolute;top:1610px;left:73px;right:73px;padding:20px 28px;background:#fff;border:3px solid #d8e6d1;border-radius:24px;text-align:center;color:var(--dark);font-size:43px;font-weight:800;line-height:1.12;white-space:nowrap}
-.index-price b{color:#c45308;font-size:68px}.index-price small{font-size:35px}.ip-row{display:flex;justify-content:space-around;margin-top:6px}.ip-row span{flex:1}.ip-row span+span{border-left:3px solid #d8e6d1}
+
+.listing.large{grid-row:span 2}
+.listing-lines{gap:10px;padding:18px}
+.listing-lines i{height:12px}
+.listing-no{color:var(--blue);margin:8px 0}
+.listing-tags{display:flex;gap:8px;margin:14px}
+.listing-tags i{flex:1;border:2px solid #9ab9cf;height:18px;border-radius:4px}
+.listing .media{height:76px;margin:18px 8px;gap:5px}
+.listing .photo{font-size:0;border-radius:5px}
+.listing .photo svg{width:80%;height:80%}
+.listing .hours-mini{margin:30px 16px 0;height:85px;background:repeating-linear-gradient(#fff0 0 12px,white 12px 28px),linear-gradient(90deg,var(--blue) 10%,white 10% 15%,#d6dcd4 15%)}
+#sizes .caption h1{font-size:70px;white-space:nowrap}
+.sample{position:absolute;left:100px;width:880px;font-size:36px;font-weight:800;white-space:nowrap;line-height:1.2}
+#single{top:360px}
+#double{top:830px}
+.clinic{background:white;border-radius:24px;box-shadow:inset 0 0 0 4px #c2daec,0 10px #204c6920;overflow:hidden;position:relative;height:400px}
+.category{background:var(--blue);color:white;padding:0 34px;line-height:68px;font-size:40px}
+.basic{height:332px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-evenly;padding:0 34px}
+.basic strong{font-size:60px;font-weight:800}
+.tel{font-size:66px;color:var(--blue);display:flex;align-items:center}
+.sample b{display:inline-block;text-align:center;background:var(--blue);color:white;border-radius:10px;font-size:34px;padding:2px 10px;margin-right:16px;font-weight:800}
+.features span{display:inline-block;border:2px solid var(--blue);border-radius:9px;color:var(--blue);padding:3px 17px;margin-right:12px;font-size:34px}
+.fee{position:absolute;right:-24px;top:-32px;color:var(--dark);background:white;border:4px solid #d8e6d1;border-radius:60px;font-size:44px;padding:6px 32px;box-shadow:0 7px #21452122}
+.fee em{font:inherit;font-size:56px;color:#c45308}
+.tax{position:absolute;left:0;top:409px;font-size:34px}
+.details{border-top:3px dashed #c2daec;margin:0 34px;height:196px;display:grid;align-content:space-evenly;font-size:34px}
+.details b,.address b{width:56px}
+.media{display:flex;gap:18px;height:172px;margin:0 34px}
+.photo{flex:1;background:linear-gradient(145deg,#d6edf9,#d4edcf);border-radius:16px;color:#295969;display:grid;justify-items:center;align-content:center}
+.photo+.photo{background:linear-gradient(145deg,#ffebcb,#f6d4ca)}
+.photo svg{width:116px;height:100px}
+.qr{height:100%;aspect-ratio:1;background:white;border:2px solid #dce7ec}
+.note{position:absolute;background:var(--orange);color:white;border-radius:22px;padding:10px 20px;font-size:38px;line-height:1.25}
+.note:before{content:"";position:absolute;width:4px;height:62px;bottom:100%;left:50%;background:var(--orange)}
+#hours-note{right:-54px;top:487px}
+#hours-note:before{width:90px;height:4px;right:100%;left:auto;bottom:50%}
+#photos-note{top:840px;left:227px}
+#qr-note{top:840px;right:7px;width:226px;text-align:center}
 .shelf-art{position:absolute;inset:0;width:100%;height:100%}
 .end{color:#fff;background:var(--green);text-align:center;font-weight:800}
 .end-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -211,7 +247,11 @@ body.capture .controls{display:none}
     <div id="index-sheet" class="index-sheet">
       <p class="index-title">地域の便利帳</p><div class="index-grid" id="index-grid"></div>
     </div>
-    <div id="index-price" class="index-price">インデックス掲載<small>（税別）</small><div class="ip-row"><span>1枠<br><b>10,000円</b></span><span>2枠<br><b>20,000円</b></span></div></div>
+  </section>
+  <section class="scene" id="sizes" aria-label="1枠と2枠の違い">
+    <header class="caption"><h1><span class="marker">1枠と2枠、選べる掲載サイズ</span></h1><p>2枠なら写真とQRコードも入ります</p></header>
+    <div class="sample" id="single"></div>
+    <div class="sample" id="double"></div>
   </section>
   <section class="scene" id="shelf">
     <header class="caption"><h1>検索される広告<br>ではなく、<br><span class="marker">保存される広告</span></h1></header>
@@ -252,7 +292,7 @@ body.capture .controls{display:none}
 </main>
 <div class="controls">
   <button type="button" id="play" aria-label="一時停止"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icon"/></svg></button>
-  <input type="range" id="seek" min="0" max="33" step="0.01" value="0" aria-label="再生位置">
+  <input type="range" id="seek" min="0" max="37" step="0.01" value="0" aria-label="再生位置">
   <span id="clock"></span>
 </div>
 <script>
@@ -311,11 +351,49 @@ const quarter = 'top:51%;bottom:13px;width:calc(50% - 19px)';
 byId('ad-spread').innerHTML = `<div class="leaf">${adSlot('1ページ','inset:12px')}</div><div class="leaf">${adSlot('1/2ページ','inset:12px 12px 51%')}${adSlot('1/4ページ',quarter + ';left:12px','quarter')}${adSlot('1/4ページ',quarter + ';right:12px','quarter')}</div>`;
 const rates = [['1ページ','300,000','250,000'],['1/2ページ','200,000','150,000'],['1/4ページ','150,000','100,000']];
 byId('price-list').innerHTML = rates.map(([size, normal, intro]) => `<div class="price-row"><b class="price-kind">${size}</b><div class="amount"><span class="normal">通常 ${normal}円</span><span class="intro-price"><span>創刊号限定</span>${intro}円</span></div></div>`).join('');
-byId('index-grid').innerHTML = Array.from({length:18}, (_, i) => `<div class="listing"><div class="listing-head"></div><div class="listing-lines"><i></i><i></i></div><div class="listing-no">0586-00-${String(i+1).padStart(4,'0')}</div></div>`).join('');
+// Decorative modules only. Reserve a white margin around each finder.
+function qrArt() {
+  let seed = 51, path = '';
+  for (let y=0; y<21; y++) for (let x=0; x<21; x++) {
+    if ((x<8 && (y<8 || y>12)) || (x>12 && y<8)) continue;
+    seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+    if (seed >>> 31) path += 'M'+x+' '+y+'h1v1h-1z';
+  }
+  return '<svg class="qr" aria-hidden="true" viewBox="-1 -1 23 23" shape-rendering="crispEdges"><path d="'+path+'"/>'+
+    [[0,0],[14,0],[0,14]].map(([x,y]) => `<g transform="translate(${x} ${y})"><rect width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="white"/><rect x="2" y="2" width="3" height="3"/></g>`).join('')+'</svg>';
+}
+const media = '<div class="media">'+['外観','院内'].map(label => `<div class="photo"><svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M5 44L50 7L95 44M17 34V81H83V34M39 81V53H61V81"/></svg>${label}</div>`).join('')+qrArt()+'</div>';
+byId('index-grid').innerHTML = Array.from({length:12}, (_, i) => {
+  const large = i>=9;
+  return `<div class="listing${large?' large':''}"><div class="listing-head"></div><div class="listing-lines"><i></i><i></i></div>
+    <div class="listing-no">0586-00-00${String(large?i+42:i+1).padStart(2,'0')}</div>
+    <div class="listing-tags"><i></i><i></i><i></i></div>
+    ${large?'<div class="hours-mini"></div>'+media:''}</div>`;
+}).join('');
+function sample(large) {
+  return `<div class="clinic"><div class="category">${large?'整形外科':'内科'}</div>
+    <div class="basic"><strong>${large?'△△整形外科':'○○内科クリニック'}</strong>
+      <div class="tel"><b>TEL</b>0586-00-00${large?'51':'01'}</div>
+      <div class="features"><span>駐車場</span><span>予約制</span><span>土曜診療</span><span>往診</span></div>
+      <div class="address"><b>住</b>一宮市○○町${large?'2':'1'}丁目2-1</div>
+    </div>
+    ${large?`<div class="details"><div><b>営</b>9:00〜12:00／15:00〜18:30</div><div><b>休</b>木曜午後・日曜・祝日</div><div><b>P</b>あり（20台）</div></div>${media}`:''}
+    </div><div class="fee">${large?2:1}枠 <em>${large?'20':'10'},000円</em></div>
+    ${large?`<div class="note" id="hours-note">営業時間・駐車場</div><div class="note" id="photos-note">写真2点</div><div class="note" id="qr-note">QRコード</div>`:'<div class="tax">（税別）</div>'}`;
+}
+byId('single').innerHTML = sample(false);
+byId('double').innerHTML = sample(true);
+const expanded = byId('double').querySelector('.clinic');
+const reveals = [
+  [1.4,'.details, #hours-note'],
+  [2,'.photo, #photos-note'],
+  [2.6,'.qr, #qr-note'],
+  [3,'.fee']
+].map(([start,selector]) => [start,byId('double').querySelectorAll(selector)]);
 const indexLabels = ['医療','介護','暮らし<br>住まい','終活<br>士業'];
 byId('index-sheet').insertAdjacentHTML('beforeend', indexLabels.map((genre, i) => `<div class="index-tab" style="top:${108 + 143 * i}px;background:${genreColors[i]}">${genre}</div>`).join(''));
 
-const sceneStarts = [0,3,6,10,13,16,19,26,29,31];
+const sceneStarts = [0,3,6,10,13,16,19,26,29,33,35];
 const scenes = [...document.querySelectorAll('.scene')];
 const captions = [...document.querySelectorAll('.caption')];
 const genreBars = [...document.querySelectorAll('.tab-bar')];
@@ -326,7 +404,7 @@ const priceRows = [...document.querySelectorAll('.price-row')];
 const seek = byId('seek'), play = byId('play'), clock = byId('clock');
 const duration = Number(seek.max);
 const formatTime = t => '0:' + String(Math.floor(t)).padStart(2,'0');
-const elements = Object.fromEntries(['intro-cover','turn-spread','flip-cover','flip-page','counter','insert','lift-magazine','size-comparison','compare','stamp','genre-cover','ad-spread','ad-tab','index-sheet','index-price','shelf-cover','shelf-open'].map(id => [id, byId(id)]));
+const elements = Object.fromEntries(['intro-cover','turn-spread','flip-cover','flip-page','counter','insert','lift-magazine','size-comparison','compare','stamp','genre-cover','ad-spread','ad-tab','index-sheet','shelf-cover','shelf-open'].map(id => [id, byId(id)]));
 
 const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 const progress = (t, start, end) => clamp((t-start)/(end-start));
@@ -420,11 +498,21 @@ function render(seconds) {
     const current = Math.min(3,Math.floor(local/.74));
     indexTabs.forEach((tab,i) => pose(tab,{opacity:i === current ? 1 : .64,scale:i === current ? 1 : .92}));
     listHeaders.forEach(header => { header.style.background = genreColors[current]; });
-    const price = easeOutCubic(progress(local,.31,.63));
-    pose(elements['index-price'],{y:24*(1-price),opacity:price});
   }
 
   if (active === 7) {
+    const first = progress(local,0,.4);
+    pose(byId('single'),{scale:mix(.83,1,pop(first)),opacity:clamp(first*3)});
+    const second = easeOutCubic(progress(local,.48,.8));
+    pose(byId('double'),{y:32*(1-second),opacity:second});
+    expanded.style.height = mix(400,800,easeInOutCubic(progress(local,.8,1.38)))+'px';
+    reveals.forEach(([start,parts]) => {
+      const p = progress(local,start,start+.34);
+      parts.forEach(part => pose(part,{scale:mix(start === 3 ? .72 : .94,1,pop(p)),opacity:easeOutCubic(p)}));
+    });
+  }
+
+  if (active === 8) {
     const close = easeInOutCubic(progress(local,0,.46));
     elements['shelf-open'].style.transform = `perspective(1300px) rotateY(${76*close}deg) scale(${1-.2*close})`;
     elements['shelf-open'].style.opacity = 1-close;
