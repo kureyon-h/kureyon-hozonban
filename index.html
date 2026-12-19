@@ -582,14 +582,24 @@ let time = 0;
 let anchor = performance.now();
 let frame = 0;
 function tick(now) {
-  const elapsed = Math.max(0,now-anchor)/1000;
-  time = elapsed % duration;
-  if (elapsed >= duration) {
-    anchor = now;
-    time = 0;
-    syncAudio();
-  } else if (soundOn && Math.abs(narr.currentTime-time) > .2) {
-    narr.currentTime = time;
+  const audioLeads = soundOn && !narr.paused && narr.readyState >= 2;
+  if (audioLeads) {
+    // Sound on: the picture follows the audio clock, so the audio is never re-seeked mid-play.
+    time = Math.min(narr.currentTime,duration);
+    anchor = now-time*1000;
+    if (narr.ended || time >= duration-.03) {
+      time = 0;
+      anchor = now;
+      syncAudio();
+    }
+  } else {
+    const elapsed = Math.max(0,now-anchor)/1000;
+    time = elapsed % duration;
+    if (elapsed >= duration) {
+      anchor = now;
+      time = 0;
+      syncAudio();
+    }
   }
   render(time);
   frame = requestAnimationFrame(tick);
