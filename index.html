@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>くれよん保存版 紹介動画</title>
-<meta name="claude:search" content="37秒の縦長アニメーション。冒頭3秒のタイトルカードで『暮らしの便利帳』保存版の創刊を告知。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、便利帳の1枠と2枠の比較（営業時間・駐車場・写真2点・QRコード）、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止、シークバーで好きな場面へ移動。">
+<meta name="claude:search" content="約50秒の縦長アニメーション。「音声ON」ボタンでナレーションが聞けます。冒頭5秒のタイトルカードで『暮らしの便利帳』保存版の創刊を告知。情報誌をめくると中央にひと回り小さい16ページの保存版冊子が綴じ込まれていて、4つのジャンル、掲載枠と価格、便利帳の1枠と2枠の比較（営業時間・駐車場・写真2点・QRコード）、創刊号であることを順に見せる。スマホで自動再生、タップで一時停止、シークバーで好きな場面へ移動。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -174,6 +174,11 @@ body{font-family:"M PLUS Rounded 1c","Yu Gothic UI","Meiryo",sans-serif;font-wei
 .controls{position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:12px 14px 0 6px;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(transparent,#000b 45%,#000c);color:white;font:14px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
 body.capture .controls{display:none}
 .controls button{display:grid;place-items:center;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.controls button{flex:none}
+#sound[aria-label="音声ON"] .waves,#sound[aria-label="音声OFF"] .slash{display:none}
+#hint{position:absolute;left:8px;bottom:calc(100% - 2px);background:#17472f;color:white;font-size:15px;padding:8px 12px;border-radius:12px;pointer-events:none;animation:hintFade .5s 5.5s forwards}
+#hint::after{content:"";position:absolute;left:66px;top:100%;border:8px solid transparent;border-top-color:#17472f}
+@keyframes hintFade{to{opacity:0}}
 #seek{flex:1;min-width:0;margin:0;appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(to right,var(--green) var(--fill),#ffffff70 var(--fill)) center/100% 6px no-repeat;cursor:pointer;touch-action:none}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:white}
 #seek::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:white}
@@ -290,9 +295,18 @@ body.capture .controls{display:none}
     </div>
   </section>
 </main>
+<audio id="narr" src="narration.mp3" preload="auto"></audio>
 <div class="controls">
   <button type="button" id="play" aria-label="一時停止"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icon"/></svg></button>
-  <input type="range" id="seek" min="0" max="37" step="0.01" value="0" aria-label="再生位置">
+  <button type="button" id="sound" aria-label="音声ON">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+      <path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/>
+      <path class="slash" d="M4 3l17 18"/>
+    </svg>
+  </button>
+  <span id="hint">音声ONでナレーションが聞けます</span>
+  <input type="range" id="seek" min="0" max="50.5" step="0.01" value="0" aria-label="再生位置">
   <span id="clock"></span>
 </div>
 <script>
@@ -385,15 +399,15 @@ byId('single').innerHTML = sample(false);
 byId('double').innerHTML = sample(true);
 const expanded = byId('double').querySelector('.clinic');
 const reveals = [
-  [1.4,'.details, #hours-note'],
-  [2,'.photo, #photos-note'],
-  [2.6,'.qr, #qr-note'],
-  [3,'.fee']
+  [2.2,'.details, #hours-note'],
+  [2.8,'.photo, #photos-note'],
+  [3.4,'.qr, #qr-note'],
+  [4.2,'.fee']
 ].map(([start,selector]) => [start,byId('double').querySelectorAll(selector)]);
 const indexLabels = ['医療','介護','暮らし<br>住まい','終活<br>士業'];
 byId('index-sheet').insertAdjacentHTML('beforeend', indexLabels.map((genre, i) => `<div class="index-tab" style="top:${108 + 143 * i}px;background:${genreColors[i]}">${genre}</div>`).join(''));
 
-const sceneStarts = [0,3,6,10,13,16,19,26,29,33,35];
+const sceneStarts = [0,5,8,12,16,19.5,24.5,31.5,35,41.5,45];
 const scenes = [...document.querySelectorAll('.scene')];
 const captions = [...document.querySelectorAll('.caption')];
 const genreBars = [...document.querySelectorAll('.tab-bar')];
@@ -403,7 +417,7 @@ const slots = [...document.querySelectorAll('.ad-slot')];
 const priceRows = [...document.querySelectorAll('.price-row')];
 const seek = byId('seek'), play = byId('play'), clock = byId('clock');
 const duration = Number(seek.max);
-const formatTime = t => '0:' + String(Math.floor(t)).padStart(2,'0');
+const formatTime = t => '0:' + String(Math.floor(t)).padStart(2,'0') + (t === duration ? '.5' : '');
 const elements = Object.fromEntries(['intro-cover','turn-spread','flip-cover','flip-page','counter','insert','lift-magazine','size-comparison','compare','stamp','genre-cover','ad-spread','ad-tab','index-sheet','shelf-cover','shelf-open'].map(id => [id, byId(id)]));
 
 const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
@@ -481,13 +495,13 @@ function render(seconds) {
     elements['ad-spread'].lastElementChild.style.transformOrigin = 'left center';
     elements['ad-spread'].lastElementChild.style.transform = `perspective(1400px) rotateY(${mix(-93,0,open)}deg)`;
     pose(elements['ad-tab'],{y:14*(1-open),opacity:open});
-    const times = [.5,2.5,4.5];
+    const times = [.6,1.6,2.6];
     slots.forEach((slot,i) => {
       const amount = progress(local,times[Math.min(i,2)],times[Math.min(i,2)]+.31);
       pose(slot,{scale:mix(.84,1,pop(amount)),opacity:clamp(amount*2.7)});
     });
     priceRows.forEach((row,i) => {
-      const amount = easeOutCubic(progress(local,times[i]+.08,times[i]+.38));
+      const amount = easeOutCubic(progress(local,times[i],times[i]+.3));
       pose(row,{y:28*(1-amount),opacity:amount});
     });
   }
@@ -501,14 +515,16 @@ function render(seconds) {
   }
 
   if (active === 7) {
-    const first = progress(local,0,.4);
+    const first = progress(local,0,.5);
     pose(byId('single'),{scale:mix(.83,1,pop(first)),opacity:clamp(first*3)});
-    const second = easeOutCubic(progress(local,.48,.8));
+    const second = easeOutCubic(progress(local,1.6,1.92));
     pose(byId('double'),{y:32*(1-second),opacity:second});
-    expanded.style.height = mix(400,800,easeInOutCubic(progress(local,.8,1.38)))+'px';
+    expanded.style.height = mix(400,800,easeInOutCubic(progress(local,1.6,2.18)))+'px';
+    const pulse = Math.sin(Math.PI*progress(local,4.9,5.5))**2;
+    pose(byId('single').querySelector('.tax'),{scale:1+.15*pulse});
     reveals.forEach(([start,parts]) => {
       const p = progress(local,start,start+.34);
-      parts.forEach(part => pose(part,{scale:mix(start === 3 ? .72 : .94,1,pop(p)),opacity:easeOutCubic(p)}));
+      parts.forEach(part => pose(part,{scale:mix(start === 4.2 ? .72 : .94,1,pop(p)),opacity:easeOutCubic(p)}));
     });
   }
 
@@ -525,18 +541,62 @@ function fitStage() {
   const scale = Math.min(document.documentElement.clientWidth/1080,document.documentElement.clientHeight/1920);
   stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
 }
-let paused = false;
+const narr = byId('narr'), sound = byId('sound');
+let soundOn = false;
+let audioRequest = 0;
+narr.muted = true;
+function setSound(on) {
+  soundOn = on;
+  narr.muted = !on;
+  sound.setAttribute('aria-label',on ? '音声OFF' : '音声ON');
+}
+function syncAudio() {
+  const request = ++audioRequest;
+  if (!soundOn || dragging || document.hidden || document.body.classList.contains('capture')) {
+    narr.pause();
+    return;
+  }
+  narr.currentTime = time;
+  if (paused) {
+    narr.pause();
+    return;
+  }
+  narr.play().catch(() => {
+    if (request === audioRequest) setSound(false);
+  });
+}
+sound.addEventListener('click',() => {
+  byId('hint').hidden = true;
+  setSound(!soundOn);
+  syncAudio();
+});
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) {
+    paused = true;
+    syncPlayback();
+  }
+});
+let paused = document.hidden;
 let dragging = false;
 let time = 0;
 let anchor = performance.now();
 let frame = 0;
 function tick(now) {
-  time = Math.max(0,now-anchor)/1000 % duration;
+  const elapsed = Math.max(0,now-anchor)/1000;
+  time = elapsed % duration;
+  if (elapsed >= duration) {
+    anchor = now;
+    time = 0;
+    syncAudio();
+  } else if (soundOn && Math.abs(narr.currentTime-time) > .2) {
+    narr.currentTime = time;
+  }
   render(time);
   frame = requestAnimationFrame(tick);
 }
 function syncPlayback() {
   cancelAnimationFrame(frame);
+  syncAudio();
   play.setAttribute('aria-label', paused ? '再生' : '一時停止');
   byId('icon').setAttribute('d', paused ? 'M6 3L21 12 6 21Z' : 'M5 4h5v16H5zM14 4h5v16h-5z');
   if (!paused && !dragging) {
@@ -555,6 +615,7 @@ function toggle() {
 }
 window.__seek = seconds => {
   document.body.classList.add('capture');
+  setSound(false);
   paused = true;
   jump(seconds);
 };
